@@ -12,9 +12,10 @@ public class RequestEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String name;
-    private String status;
-    private LocalDateTime createdAt;
+
+    private String customerName;
+    private Double amount;
+    private String status; // PENDING, COMPLETED, FAILED
 
 
 }

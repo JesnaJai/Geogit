@@ -16,9 +16,11 @@ public class RequestController {
     @Autowired
     private RequestService requestService;
 
-    @PostMapping(value = "/submit")
+    @PostMapping(value = "/submit",
+            consumes = "application/json",
+            produces = "application/json")
     public ResponseEntity<RequestEntity> submitRequest(@Valid @RequestBody RequestDto requestDto) {
-        return  ResponseEntity.ok(requestService.submit(requestDto));
+        return  ResponseEntity.ok(requestService.createOrder(requestDto));
     }
     @GetMapping("/request/{id}")
     public ResponseEntity<RequestEntity> get(@PathVariable Long id) {

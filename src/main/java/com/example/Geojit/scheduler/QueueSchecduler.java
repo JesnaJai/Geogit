@@ -2,6 +2,7 @@ package com.example.Geojit.scheduler;
 
 import com.example.Geojit.entity.RequestEntity;
 import com.example.Geojit.queue.RequestQueue;
+import com.example.Geojit.repository.RequestRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,20 +22,33 @@ public class QueueSchecduler {
 
     @Autowired
     RequestQueue requestQueue;
-
+    @Autowired
+    private RequestRepository repo;
     @Async
     @Scheduled(fixedRate = 10000)
     public void processQueue() {
         log.info("Scheduler triggered at {}", LocalDateTime.now());
 
-        RequestEntity requestEntity;
-        while((requestEntity = requestQueue.poll()) != null ){
-            // simulate https call
-            log.info("Processing queue item id={} name={}", requestEntity.getId(), requestEntity.getName());
+        Long orderId;
 
-            System.out.println("Posting to HTTPS endpoint: " + requestEntity.getName());
+        while ((orderId = requestQueue.poll()) != null) {
+
+            System.out.println("Processing order: " + orderId);
+
+            RequestEntity order = repo.findById(orderId).orElse(null);
+
+            if (order != null) {
+                try {
+                    Thread.sleep(2000); // simulate processing
+
+                    order.setStatus("COMPLETED");
+                    repo.save(order);
+
+                } catch (Exception e) {
+                    order.setStatus("FAILED");
+                    repo.save(order);
+                }
+            }
         }
-
     }
-
-}
+    }

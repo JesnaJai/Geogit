@@ -1,18 +1,16 @@
 package com.example.Geojit.dto;
 
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 
 @Data
 public class RequestDto {
 
     @NotBlank
-    private String name;
+    private String customerName;
 
-    @Min(1)
-    @Max(100)
-    private int priority;
-
+    @NotNull
+    @Positive
+    private Double amount;
+    private String status;
 }
