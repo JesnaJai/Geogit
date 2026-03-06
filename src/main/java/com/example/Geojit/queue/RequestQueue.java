@@ -1,6 +1,6 @@
 package com.example.Geojit.queue;
 
-import org.springframework.http.RequestEntity;
+import com.example.Geojit.entity.RequestEntity;
 import org.springframework.stereotype.Component;
 
 import java.util.Queue;

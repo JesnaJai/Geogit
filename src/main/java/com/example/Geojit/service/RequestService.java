@@ -26,14 +26,16 @@ public class RequestService {
         order.setCustomerName(requestDto.getCustomerName());
         order.setAmount(requestDto.getAmount());
         order.setStatus("PENDING");
-        requestRepository.save(order);
-        queue.add(order.getId());
-        return order;
+        RequestEntity saved = requestRepository.save(order);
+//        requestRepository.save(order);
+        queue.add(saved.getId());
+//        return order;
+        return saved;
     }
 
     @Cacheable(value = "requests", key = "#id")
     public RequestEntity getById(Long id) {
-        log.info("Fetching from DB for id={}", id);  // 👈 important for cache proof
+        log.info("Fetching from DB for id={}", id);  //  important for cache proof
 
         return requestRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Order  not found"));
